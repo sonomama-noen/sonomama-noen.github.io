@@ -27,6 +27,15 @@ QRには転送URLを入れるので、印刷後でも飛び先を変えられる
 3. `python3 tools/build.py <slug> --ogp`
 4. コミットしてプッシュすると、1〜2分で公開される
 
+## 公式LINEの配信文
+
+```
+python3 tools/line_messages.py <slug>          # 告知・締切前・前日・お礼の4本を表示
+python3 tools/line_messages.py <slug> deadline # 1本だけ
+```
+
+文面はイベントシートの `line:` で調整する。送信はしない（送るときは文面と送信先を確認してから）。
+
 ## ファイル
 
 - `events/` … イベントシート
