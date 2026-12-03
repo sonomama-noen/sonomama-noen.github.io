@@ -1,1 +1,41 @@
-# sonomama-noen.github.io
+# そのまま農園・河内アカデミー イベント案内サイト
+
+https://sonomama-noen.github.io/
+
+イベントごとに「イベントシート」（`events/<slug>.yml`）を1枚書くと、そこから次のものが自動でできる。
+
+| できるもの | 場所 |
+|---|---|
+| 詳細ページ | `/<slug>/` |
+| QR用の転送URL | `/q/<qr>/`（チラシのQRには必ずこちらを入れる） |
+| チラシ用QR画像 | `/<slug>/img/qr.png` |
+| シェア画像（LINE・Facebook用 1200×630） | `/<slug>/img/ogp.jpg` |
+| トップのイベント一覧 | `/` |
+
+## 流れ
+
+```
+チラシのQR → /q/<qr>/（転送） → /<slug>/（詳細ページ） → Square（決済）
+```
+
+QRには転送URLを入れるので、印刷後でも飛び先を変えられる。イベントシートに `redirect: /別のページ/` を書けば転送先が変わる（開催後のレポートなど）。
+
+## 新しいイベントを作る
+
+1. `events/_template.yml` をコピーして `events/<slug>.yml` にし、中身を書き換える
+2. 画像を `/<slug>/img/` に置く
+3. `python3 tools/build.py <slug> --ogp`
+4. コミットしてプッシュすると、1〜2分で公開される
+
+## ファイル
+
+- `events/` … イベントシート
+- `templates/lp.html.j2` … 詳細ページのテンプレート
+- `templates/index.html` … トップページのテンプレート
+- `assets/lp.css`, `assets/lp.js` … 詳細ページ共通のデザインと動き（締切カウント・申込ボタン）
+- `tools/build.py` … 生成スクリプト
+
+## ルール
+
+- お問い合わせ先・料金・日時はイベントシートだけを直す（生成されたHTMLを直接直さない）
+- Squareのトークンなど秘密の情報はこのリポジトリに置かない（公開リポジトリ）

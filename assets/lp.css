@@ -1,0 +1,103 @@
+/* VOICE: warm, quiet, festive — a hand-printed village festival bill, not a corporate page.
+   IDEA: the risograph flyer unfolded into a long paper scroll you read top to bottom.
+   PICTURE: the solstice illustration (sun, water, fire, sound, prayer) as the hero, plus riso-toned portraits.
+   COLOUR/TYPE: paper ground, indigo ink, vermilion accent, ochre support; Shippori Mincho B1 titles + Zen Kaku Gothic New body.
+   LAYOUT: hero (picture + title + key facts + CTA), section link row, then single readable column of bands; sticky apply button. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2e2cb,#1c1730);--paper:light-dark(#fbf3e6,#262041);--ink:light-dark(#2f2552,#f2e6d4);
+--sub:light-dark(#5c5275,#cfc2b0);--red:light-dark(#c03f2a,#ef7b62);--och:light-dark(#b67d17,#e3b45a);--line:light-dark(#2f255233,#f2e6d433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+.band+.band{border-top:1px dashed var(--line)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}
+h2 small{display:block;font:700 14px/1.4 "Zen Kaku Gothic New",sans-serif;color:var(--red);margin-bottom:6px}
+p{margin:0 0 12px}
+.muted{color:var(--sub);font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--red)}
+.hero img{display:block;width:100%;height:auto}
+.kicker{font-weight:700;color:var(--red);margin-bottom:8px}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05}
+.hero h1 span{display:block;font-size:.42em;margin-top:8px;letter-spacing:.06em}
+.lead{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(18px,2.2vw,22px);margin:18px 0 22px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 24px;font-size:15px}
+.facts dt{font-weight:700;white-space:nowrap}.facts dd{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 0 0 2px var(--ink),4px 4px 0 var(--ink);transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}.btn:focus-visible{outline:3px solid var(--och);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.note{display:block;margin-top:10px;font-size:14px;color:var(--sub)}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,18px);border-block:2px solid var(--ink);background:var(--paper)}
+.nav a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.nav a:hover{background:var(--bg)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+/* cards & lists */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:18px 20px}
+.card h3{font-size:20px;margin-bottom:6px}
+.price{font-family:"Shippori Mincho B1",serif;font-size:30px;font-weight:800;white-space:nowrap}
+.price small{font:500 14px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--red);color:#fff;margin-bottom:8px}
+.tag.o{background:var(--och)}
+.alert{margin-top:16px;padding:14px 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:700}
+.alert p{margin:0}
+.sched{list-style:none;margin:0 0 24px;padding:0}
+.sched li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.sched time{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:22px;color:var(--red);white-space:nowrap;line-height:1.3}
+.sched b{display:block}
+.day{font-weight:700;margin:6px 0 2px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.person{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:18px;text-align:center}
+.person img{width:128px;height:128px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--red);margin:4px auto 12px;display:block}
+.person.talk img{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--och)}
+.person h3{font-size:22px}.person .role{font-size:13px;font-weight:700;color:var(--red);margin:4px 0 8px}
+.person.talk .role{color:var(--och)}
+.person p{text-align:left;font-size:14px;line-height:1.7;margin:0}
+.check{list-style:none;margin:0;padding:0}.check li{padding:6px 0 6px 30px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:12px;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px}
+.cta{background:var(--ink);color:var(--bg);text-align:center}
+.cta h2{color:var(--bg)}.cta .note{color:inherit;opacity:.85}
+.cta .btn{box-shadow:0 0 0 2px var(--bg),4px 4px 0 var(--och)}
+.contact{display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;text-align:left;margin-top:22px}
+.contact dt{font-weight:700}.contact dd{margin:0}
+footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
+.herobg{background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 30%,transparent) 0%,color-mix(in srgb,var(--bg) 75%,transparent) 55%,var(--bg) 100%),var(--herobg) center 30%/cover no-repeat}
+.herotext{background:color-mix(in srgb,var(--paper) 88%,transparent);border:2px solid var(--ink);border-radius:14px;padding:clamp(18px,3vw,30px)}
+.photo{margin:0;position:relative}
+.photo img{display:block;width:100%;height:clamp(220px,32vw,400px);object-fit:cover}
+.photo figcaption{position:absolute;left:max(5vw,18px);bottom:16px;background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink)}
+.pics{margin:18px 0}
+.pics figure{margin:0}.pics img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 60%;border-radius:12px;border:2px solid var(--ink)}
+.pics figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+.float{position:fixed;right:16px;bottom:16px;z-index:9;min-height:48px;font-size:15px;padding:0 20px}
+.midcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px;padding:16px 18px;border:2px dashed var(--red);border-radius:12px;background:var(--paper)}
+.midcta .btn{min-height:48px;font-size:16px}
+.midcta p{margin:0;font-weight:700;font-size:14px}
+.count{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.count:empty{display:none}
+.people{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.person{padding:14px 12px}
+.person img{width:96px;height:96px;margin:4px auto 10px}
+.person h3{font-size:19px}.person .role{font-size:12px;line-height:1.5}
+.person details{margin-top:8px;text-align:left}
+.person summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--sub);list-style:none;text-align:center}
+.person summary::-webkit-details-marker{display:none}
+.person summary::after{content:" ＋"}.person details[open] summary::after{content:" −"}
+.person details p{margin-top:8px}
+.faq details{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:0 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;position:relative;padding-right:28px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q.";color:var(--red);margin-right:8px;font-family:"Shippori Mincho B1",serif}
+.faq summary::after{content:"＋";position:absolute;right:0;top:14px;color:var(--red)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:14px;margin:0}
+.float{transition:opacity .2s,transform .2s}
+.float.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero figure{max-width:520px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}

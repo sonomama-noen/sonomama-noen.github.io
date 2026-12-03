@@ -17,115 +17,13 @@
 <link rel="canonical" href="https://sonomama-noen.github.io/ichiyo-2026/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<style>
-/* VOICE: warm, quiet, festive — a hand-printed village festival bill, not a corporate page.
-   IDEA: the risograph flyer unfolded into a long paper scroll you read top to bottom.
-   PICTURE: the solstice illustration (sun, water, fire, sound, prayer) as the hero, plus riso-toned portraits.
-   COLOUR/TYPE: paper ground, indigo ink, vermilion accent, ochre support; Shippori Mincho B1 titles + Zen Kaku Gothic New body.
-   LAYOUT: hero (picture + title + key facts + CTA), section link row, then single readable column of bands; sticky apply button. */
-:root{color-scheme:light dark;
---bg:light-dark(#f2e2cb,#1c1730);--paper:light-dark(#fbf3e6,#262041);--ink:light-dark(#2f2552,#f2e6d4);
---sub:light-dark(#5c5275,#cfc2b0);--red:light-dark(#c03f2a,#ef7b62);--och:light-dark(#b67d17,#e3b45a);--line:light-dark(#2f255233,#f2e6d433)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Shippori Mincho B1",serif;font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto}
-.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
-.band+.band{border-top:1px dashed var(--line)}
-h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}
-h2 small{display:block;font:700 14px/1.4 "Zen Kaku Gothic New",sans-serif;color:var(--red);margin-bottom:6px}
-p{margin:0 0 12px}
-.muted{color:var(--sub);font-size:14px}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--red)}
-.hero img{display:block;width:100%;height:auto}
-.kicker{font-weight:700;color:var(--red);margin-bottom:8px}
-.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05}
-.hero h1 span{display:block;font-size:.42em;margin-top:8px;letter-spacing:.06em}
-.lead{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(18px,2.2vw,22px);margin:18px 0 22px}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 24px;font-size:15px}
-.facts dt{font-weight:700;white-space:nowrap}.facts dd{margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 0 0 2px var(--ink),4px 4px 0 var(--ink);transition:transform .15s}
-.btn:hover{transform:translate(-1px,-1px)}.btn:focus-visible{outline:3px solid var(--och);outline-offset:3px}
-.btn.ghost{background:transparent;color:var(--ink)}
-.note{display:block;margin-top:10px;font-size:14px;color:var(--sub)}
-/* nav */
-.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,18px);border-block:2px solid var(--ink);background:var(--paper)}
-.nav a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line)}
-.nav a:hover{background:var(--bg)}
-@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
-/* cards & lists */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:18px 20px}
-.card h3{font-size:20px;margin-bottom:6px}
-.price{font-family:"Shippori Mincho B1",serif;font-size:30px;font-weight:800;white-space:nowrap}
-.price small{font:500 14px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:4px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--red);color:#fff;margin-bottom:8px}
-.tag.o{background:var(--och)}
-.alert{margin-top:16px;padding:14px 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:700}
-.alert p{margin:0}
-.sched{list-style:none;margin:0 0 24px;padding:0}
-.sched li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
-.sched time{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:22px;color:var(--red);white-space:nowrap;line-height:1.3}
-.sched b{display:block}
-.day{font-weight:700;margin:6px 0 2px}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.person{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:18px;text-align:center}
-.person img{width:128px;height:128px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--red);margin:4px auto 12px;display:block}
-.person.talk img{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--och)}
-.person h3{font-size:22px}.person .role{font-size:13px;font-weight:700;color:var(--red);margin:4px 0 8px}
-.person.talk .role{color:var(--och)}
-.person p{text-align:left;font-size:14px;line-height:1.7;margin:0}
-.check{list-style:none;margin:0;padding:0}.check li{padding:6px 0 6px 30px;position:relative}
-.check li::before{content:"";position:absolute;left:2px;top:12px;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px}
-.cta{background:var(--ink);color:var(--bg);text-align:center}
-.cta h2{color:var(--bg)}.cta .note{color:inherit;opacity:.85}
-.cta .btn{box-shadow:0 0 0 2px var(--bg),4px 4px 0 var(--och)}
-.contact{display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;text-align:left;margin-top:22px}
-.contact dt{font-weight:700}.contact dd{margin:0}
-footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
-.herobg{background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 30%,transparent) 0%,color-mix(in srgb,var(--bg) 75%,transparent) 55%,var(--bg) 100%),url(img/kawachi.jpg) center 30%/cover no-repeat}
-.herotext{background:color-mix(in srgb,var(--paper) 88%,transparent);border:2px solid var(--ink);border-radius:14px;padding:clamp(18px,3vw,30px)}
-.photo{margin:0;position:relative}
-.photo img{display:block;width:100%;height:clamp(220px,32vw,400px);object-fit:cover}
-.photo figcaption{position:absolute;left:max(5vw,18px);bottom:16px;background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink)}
-.pics{margin:18px 0}
-.pics figure{margin:0}.pics img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 60%;border-radius:12px;border:2px solid var(--ink)}
-.pics figcaption{font-size:14px;color:var(--sub);margin-top:6px}
-.float{position:fixed;right:16px;bottom:16px;z-index:9;min-height:48px;font-size:15px;padding:0 20px}
-.midcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px;padding:16px 18px;border:2px dashed var(--red);border-radius:12px;background:var(--paper)}
-.midcta .btn{min-height:48px;font-size:16px}
-.midcta p{margin:0;font-weight:700;font-size:14px}
-.count{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
-.count:empty{display:none}
-.people{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.person{padding:14px 12px}
-.person img{width:96px;height:96px;margin:4px auto 10px}
-.person h3{font-size:19px}.person .role{font-size:12px;line-height:1.5}
-.person details{margin-top:8px;text-align:left}
-.person summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--sub);list-style:none;text-align:center}
-.person summary::-webkit-details-marker{display:none}
-.person summary::after{content:" ＋"}.person details[open] summary::after{content:" −"}
-.person details p{margin-top:8px}
-.faq details{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:0 18px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;position:relative;padding-right:28px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"Q.";color:var(--red);margin-right:8px;font-family:"Shippori Mincho B1",serif}
-.faq summary::after{content:"＋";position:absolute;right:0;top:14px;color:var(--red)}
-.faq details[open] summary::after{content:"−"}
-.faq details p{padding-bottom:14px;margin:0}
-.float{transition:opacity .2s,transform .2s}
-.float.hide{opacity:0;transform:translateY(12px);pointer-events:none}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero figure{max-width:520px}}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
-</style>
+<link rel="stylesheet" href="/assets/lp.css">
+
 </head>
 <body>
 
-<header class="band herobg" style="padding-bottom:clamp(28px,4vw,48px)">
+
+<header class="band herobg" style="padding-bottom:clamp(28px,4vw,48px);--herobg:url(img/kawachi.jpg)">
 <div class="wrap hero">
 <figure><img src="img/hero.jpg" alt="冬至の太陽の下、水の器を掲げる人、鍋を囲む人、太鼓や三味線を奏でる人、焚き火にあたる人、祈る人たちのイラスト" width="900" height="1055"></figure>
 <div class="herotext">
@@ -155,7 +53,9 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 <p>このまつりでは、これまで大切にしてきた水・火・土をテーマに、人と自然、さまざまな生命や祈りのつながりを育みます。大きく何かを動かすためではなく、生命の力を静かに育む時間として。2027年の「息吹 — 地球が動き出す」へとつながる一夜です。</p>
 </div></section>
 
+
 <figure class="photo"><img src="img/kawachi.jpg" alt="紅葉がまじる河内の山とみかん畑" width="1600" height="800" loading="lazy"><figcaption>会場のまわりは、山とみかん畑に囲まれた河内の里山</figcaption></figure>
+
 
 <section class="band" id="fee"><div class="wrap">
 <h2><small>料金</small>事前申込がお得です</h2>
@@ -168,6 +68,7 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 <p class="muted" style="margin-top:12px">申込ページの選択肢：参加費のみ（中学生以上）1,000円／参加費＋鍋の会（中学生以上）2,500円／鍋の会（小学生）500円。未就学児は申込不要です。人数を注文時のメモにご記入ください。</p>
 <div class="midcta"><a class="btn" href="https://sonomama-nouen.square.site/product/2026/HSJFRZF2NAJ5GT7XFFN4DGPK">事前申込・お支払いへ</a><p>事前申込は1,000円（当日1,500円）。鍋の会は12月19日（土）締切<span class="count" data-deadline="2026-12-19T23:59:59+09:00"></span></p></div>
 </div></section>
+
 
 <section class="band" id="schedule"><div class="wrap" style="max-width:760px">
 <h2><small>タイムスケジュール</small>冬至の夜から、ご来光まで</h2>
@@ -187,6 +88,7 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 <div class="midcta"><a class="btn" href="https://sonomama-nouen.square.site/product/2026/HSJFRZF2NAJ5GT7XFFN4DGPK">事前申込・お支払いへ</a><p>冬至の夜を、一緒に過ごしませんか。</p></div>
 </div></section>
 
+
 <section class="band" id="cast"><div class="wrap">
 <h2><small>出演者</small>音と言葉を届けてくれる人たち</h2>
 <div class="people">
@@ -198,6 +100,7 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 </div>
 <div class="midcta"><a class="btn" href="https://sonomama-nouen.square.site/product/2026/HSJFRZF2NAJ5GT7XFFN4DGPK">事前申込・お支払いへ</a><p>出演者の奉納LIVEは投げ銭制です。</p></div>
 </div></section>
+
 
 <section class="band" id="night"><div class="wrap">
 <h2><small>夜の過ごし方</small>朝まで、思い思いの場所で</h2>
@@ -218,6 +121,7 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 </div>
 </div></section>
 
+
 <section class="band" id="access"><div class="wrap" style="max-width:760px">
 <h2><small>会場・駐車場</small>河内アカデミー</h2>
 <p><b>〒861-5346 熊本県熊本市西区河内町河内85</b></p>
@@ -230,6 +134,7 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 <p class="muted" style="margin:8px 0 0">台数に限りがあります。できるだけ乗り合わせでお越しください。</p></div>
 </div></section>
 
+
 <section class="band faq" id="faq"><div class="wrap" style="max-width:760px">
 <h2><small>よくある質問</small>はじめての方へ</h2>
 <details><summary>子ども連れでも参加できますか？</summary><p>はい。小学生以下はまつりの参加費が無料です（鍋の会は小学生500円・未就学児無料）。夜はかなり冷え込むので、お子さまの防寒と寝具は多めにご用意ください。</p></details>
@@ -240,6 +145,7 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 <details><summary>キャンセルしたら返金されますか？</summary><p>お支払い後のキャンセル・返金はできません。ご了承のうえお申し込みください。</p></details>
 <details><summary>車で行けますか？</summary><p>はい。「だいら水車小屋」の向かい側などに駐車できます。台数に限りがあるため、できるだけ乗り合わせでお越しください。詳しくは<a href="#access">会場・駐車場</a>をご覧ください。</p></details>
 </div></section>
+
 
 <section class="band" id="recruit"><div class="wrap" style="max-width:760px">
 <h2><small>募集</small>一緒にまつりをつくる人</h2>
@@ -257,24 +163,6 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 
 <footer>一陽来復まつり2026 ｜ 会場：河内アカデミー</footer>
 <a class="btn float hide" href="https://sonomama-nouen.square.site/product/2026/HSJFRZF2NAJ5GT7XFFN4DGPK">申込はこちら</a>
-<script>
-(function(){
-  var DAY=864e5;
-  document.querySelectorAll('.count[data-deadline]').forEach(function(el){
-    var left=new Date(el.dataset.deadline)-Date.now();
-    if(left<0){el.textContent='受付終了';return}
-    var d=Math.floor(left/DAY);
-    el.textContent=d>=1?'締切まであと'+d+'日':'本日締切';
-  });
-  var f=document.querySelector('.float');
-  var targets=document.querySelectorAll('.herotext .btn,#apply .btn,.midcta .btn');
-  if(!f||!('IntersectionObserver' in window)){if(f)f.classList.remove('hide');return}
-  var vis=new Set();var hero=document.querySelector('header');var heroVis=true;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.target===hero){heroVis=e.isIntersecting}else{e.isIntersecting?vis.add(e.target):vis.delete(e.target)}
-  });f.classList.toggle('hide',heroVis||vis.size>0)});
-  io.observe(hero);targets.forEach(function(t){io.observe(t)});
-})();
-</script>
+<script src="/assets/lp.js"></script>
 </body>
 </html>
