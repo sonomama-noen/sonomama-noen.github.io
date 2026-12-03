@@ -8,6 +8,7 @@
   /q/<qr>/index.html        QR用の転送URL（飛び先は redirect: で変えられる）
 共通:
   /index.html               イベント一覧
+  /q/now/index.html         いま受付中のイベントへの転送（公式LINE用。開始の翌日に次のイベントへ自動で切り替わる）
 
 使い方:
   python3 tools/build.py            # 全イベント
@@ -181,6 +182,43 @@ def build_ogp(e):
     im.save(img_dir / "ogp.jpg", quality=88)
 
 
+def build_now(events):
+    """/q/now/ … いま受付中のイベントへ転送する固定URL（公式LINEのリッチメニュー・あいさつで使う）。
+    開いた時点の日時で、終わっていないイベントのうち一番早いものを選ぶ（ブラウザ側で判定するので、
+    イベントが終わっても作り直し不要）。該当がなければイベント一覧へ。"""
+    items = []
+    for e in events:
+        if e.get("status") != "open":
+            continue
+        start = e.get("start")
+        if isinstance(start, dt.datetime):
+            until = start + dt.timedelta(days=1)
+        else:
+            until = dt.datetime.fromisoformat(deadline_iso(e)) if deadline_iso(e) else None
+        if until:
+            items.append({"url": f"/{e['slug']}/", "until": until.isoformat()})
+    items.sort(key=lambda x: x["until"])
+    import json
+    d = ROOT / "q" / "now"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>受付中のイベント｜そのまま農園・河内アカデミー</title>
+<meta name="robots" content="noindex">
+<script>
+var ev = {json.dumps(items, ensure_ascii=False)};
+var now = Date.now(), to = "/";
+for (var i = 0; i < ev.length; i++) {{ if (now < Date.parse(ev[i].until)) {{ to = ev[i].url; break; }} }}
+location.replace(to + location.search);
+</script>
+</head>
+<body><p><a href="/">受付中のイベントはこちら</a></p></body>
+</html>
+""", encoding="utf-8")
+
+
 def build_index(events):
     def sort_key(e):
         return deadline_iso(e) or ""
@@ -215,6 +253,7 @@ def main():
             build_ogp(e)
         print(f"{e['slug']}: {url}  QR→ {q}")
     build_index(events)
+    build_now(events)
 
 
 if __name__ == "__main__":

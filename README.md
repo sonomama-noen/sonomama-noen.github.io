@@ -11,6 +11,7 @@ https://sonomama-noen.github.io/
 | チラシ用QR画像 | `/<slug>/img/qr.png` |
 | シェア画像（LINE・Facebook用 1200×630） | `/<slug>/img/ogp.jpg` |
 | トップのイベント一覧 | `/` |
+| いま受付中のイベントへの転送（公式LINE用） | `/q/now/`（開始日の翌日に次のイベントへ自動で切り替わる。イベントシートの `start:` が必要） |
 
 ## 流れ
 
