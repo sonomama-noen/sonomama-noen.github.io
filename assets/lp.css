@@ -23,7 +23,7 @@ p{margin:0 0 12px}
 .hero figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--red)}
 .hero img{display:block;width:100%;height:auto}
 .kicker{font-weight:700;color:var(--red);margin-bottom:8px}
-.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;word-break:keep-all;overflow-wrap:anywhere}
 .hero h1 span{display:block;font-size:.42em;margin-top:8px;letter-spacing:.06em}
 .lead{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(18px,2.2vw,22px);margin:18px 0 22px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 24px;font-size:15px}

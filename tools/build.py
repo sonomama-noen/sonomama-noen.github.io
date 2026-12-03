@@ -66,7 +66,7 @@ def nav_for(e):
     if e.get("about"): nav.append(("about", e["about"].get("nav", e["about"]["label"])))
     if e.get("fees"): nav.append(("fee", "料金"))
     if e.get("schedule"): nav.append(("schedule", "タイムスケジュール"))
-    if e.get("cast"): nav.append(("cast", "出演者"))
+    if e.get("cast"): nav.append(("cast", e["cast"].get("nav", "出演者")))
     for x in e.get("extra_sections") or []:
         nav.append((x["id"], x.get("nav", x["label"])))
     if e.get("access"): nav.append(("access", "会場・駐車場"))
@@ -143,6 +143,11 @@ def build_ogp(e):
     o = e.get("ogp") or {}
     W, H = 1200, 630
     paper, ink, red = (242, 226, 203), (47, 37, 82), (192, 63, 42)
+    th = e.get("theme") or {}
+    hexrgb = lambda h: tuple(int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    paper = hexrgb(th["bg"]) if th.get("bg") else paper
+    ink = hexrgb(th["ink"]) if th.get("ink") else ink
+    red = hexrgb(th["red"]) if th.get("red") else red
     im = Image.new("RGB", (W, H), paper)
     d = ImageDraw.Draw(im)
     hero = Image.open(img_dir / e["images"]["hero"]).convert("RGB")
@@ -165,8 +170,10 @@ def build_ogp(e):
     d.text((x0, 118), e["title"], font=title_font, fill=ink)
     y = 118 + title_font.size + 14
     if e.get("title_sub"):
-        d.text((x0, y), str(e["title_sub"]), font=f(serif, 64), fill=ink)
-        y += 64 + 30
+        sub = str(e["title_sub"]).strip()
+        sf = fit(sub, serif, 64)
+        d.text((x0, y), sub, font=sf, fill=ink)
+        y += sf.size + 30
     d.line([(x0, y), (right, y)], fill=ink, width=3)
     y += 22
     if o.get("date"):

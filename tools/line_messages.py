@@ -71,7 +71,8 @@ def page_url(e):
 
 
 def name(e):
-    return f"{e['title']}{e.get('title_sub') or ''}"
+    # line.name があればそれを使う（例：上映会「未来へつなぐ命 森と水」）
+    return (e.get("line") or {}).get("name") or f"{e['title']}{e.get('title_sub') or ''}"
 
 
 def build(e):
@@ -102,7 +103,7 @@ def build(e):
         f"{name(e)}",
         f"― {hook}",
         "",
-        "▼こんな一夜です" if points else "",
+        f"▼{L.get('points_label') or '見どころ'}" if points else "",
         *[f"・{p}" for p in points],
         "",
         f"📅 {when}" if when else "",
