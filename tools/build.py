@@ -88,7 +88,8 @@ def build_page(e):
     out_dir = ROOT / slug
     out_dir.mkdir(exist_ok=True)
     url = f"{SITE}/{slug}/"
-    tpl = make_env(e).get_template("lp.html.j2")
+    # イベントシートに template: を書くと、そのイベントだけ別のテンプレートを使える（例：lp-ichiyo.html.j2）
+    tpl = make_env(e).get_template(e.get("template") or "lp.html.j2")
     page = tpl.render(e=e, url=url, nav=nav_for(e), line_url=e.get("line_url") or LINE_URL,
                       hero_size=image_size(out_dir / "img" / e["images"]["hero"]))
     (out_dir / "index.html").write_text(page, encoding="utf-8")

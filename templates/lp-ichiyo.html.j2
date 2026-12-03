@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ e.page_title }}</title>
+<meta name="description" content="{{ e.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:title" content="{{ e.share_title }}">
+<meta property="og:description" content="{{ e.description }}">
+<meta property="og:image" content="{{ url }}img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EED1B2">
+<link rel="canonical" href="{{ url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/lp-ichiyo.css">
+</head>
+<body>
+{# 一陽来復まつり専用テンプレート。イベントシートに template: lp-ichiyo.html.j2 と書いたイベントだけが使う #}
+{%- set en = {'about': 'About', 'fee': 'Fee', 'schedule': 'Program', 'cast': 'Cast', 'access': 'Access', 'faq': 'FAQ', 'recruit': 'Join', 'apply': 'Contact'} -%}
+{% macro sh(id, label) -%}
+<div class="sh"><span class="en">{{ en.get(id, '') }}</span><span class="jp">{{ label }}</span></div>
+{%- endmacro %}
+{% macro midcta(msg) -%}
+<div class="midcta"><a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a><p>{{ msg | fill }}</p></div>
+{%- endmacro %}
+{% set fv = e.fv or {} %}
+<div class="frame">
+
+<header class="fv">
+<figure class="sun"><img src="img/{{ e.images.hero }}" alt="{{ e.images.hero_alt }}"{% if hero_size %} width="{{ hero_size[0] }}" height="{{ hero_size[1] }}"{% endif %}>{% if fv.daiji %}<span class="daiji" aria-hidden="true">{{ fv.daiji }}</span>{% endif %}</figure>
+<div class="herotext">
+<p class="kicker">{{ e.kicker }}</p>
+{% if e.title_sub %}<p class="year">{{ e.title_sub }}</p>{% endif %}
+<h1>{{ e.title }}</h1>
+<p class="lead">{{ e.lead | br }}</p>
+<div class="when">
+<p class="date">{{ fv.date }}</p>
+{% if fv.times %}<p class="times">{{ fv.times }}</p>{% endif %}
+{% if fv.place %}<p class="place">{{ fv.place }}</p>{% endif %}
+</div>
+<a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a>
+<p class="fvnote">{{ fv.note }}{{ '{count}' | fill }}</p>
+</div>
+</header>
+
+<nav class="nav" aria-label="ページ内リンク">
+{% for id, label in nav %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}
+</nav>
+
+<main>
+{% if e.about %}<section class="band" id="about"><div class="narrow body">
+{{ sh('about', e.about.label) }}
+<h2>{{ e.about.heading }}</h2>
+{% for p in e.about.body %}<p>{{ p }}</p>
+{% endfor %}</div></section>
+{% endif %}
+{% if e.fees %}
+<section class="band" id="fee"><div class="wrap">
+{{ sh('fee', e.fees.label) }}
+<h2>{{ e.fees.heading }}</h2>
+<div class="grid">
+{% for c in e.fees.cards %}<div class="card"><span class="tag{% if c.tag_color == 'ochre' %} o{% endif %}">{{ c.tag }}</span><h3>{{ c.title }}</h3><p class="price{% if c.price.endswith('円') %} yen{% endif %}">{{ c.price }}{% if c.price_note %}<small>{{ c.price_note }}</small>{% endif %}</p><p class="muted">{{ c.text }}</p></div>
+{% endfor %}</div>
+{% if e.fees.alert %}<div class="alert"><p>{{ e.fees.alert | fill }}</p></div>
+{% endif %}{% if e.fees.note %}<p class="muted">{{ e.fees.note }}</p>
+{% endif %}{% if e.fees.cta %}{{ midcta(e.fees.cta) }}
+{% endif %}</div></section>
+{% endif %}
+{% if e.schedule %}
+<section class="band" id="schedule"><div class="wrap">
+{{ sh('schedule', e.schedule.label) }}
+<h2>{{ e.schedule.heading }}</h2>
+<div class="days">
+{% for d in e.schedule.days %}<div>{% if d.day %}<p class="day">{{ d.day }}</p>{% endif %}
+<ul class="sched">
+{% for t, what, detail in d['items'] %}<li><time>{{ t }}</time><div><b>{{ what }}</b>{% if detail %}<span>{{ detail }}</span>{% endif %}</div></li>
+{% endfor %}</ul></div>
+{% endfor %}</div>
+{% if e.schedule.cta %}{{ midcta(e.schedule.cta) }}
+{% endif %}</div></section>
+{% endif %}
+{% if e.cast %}
+<section class="band" id="cast"><div class="wrap">
+{{ sh('cast', e.cast.label) }}
+<h2>{{ e.cast.heading }}</h2>
+{% set groups = [] %}{% for p in e.cast.people %}{% set g = p.role.split('｜')[0] %}{% if g not in groups %}{% set _ = groups.append(g) %}{% endif %}{% endfor %}
+{% for g in groups %}<div class="group"><p class="group-head"><b>{{ (e.cast.groups or {}).get(g, {}).get('title', g) }}</b><span>{{ (e.cast.groups or {}).get(g, {}).get('when', '') }}</span></p>
+<div class="people">
+{% for p in e.cast.people if p.role.split('｜')[0] == g %}<article class="person{% if p.accent == 'ochre' %} talk{% endif %}"><div class="row"><img src="img/{{ p.image }}" alt="{{ p.name }}さん" width="300" height="300" loading="lazy"><div class="nametag"><small>{{ g }}</small><h3>{{ p.name }}</h3><p class="role">{{ p.role.split('｜')[1:] | join('｜') }}</p></div></div>{% if p.bio %}<details><summary>プロフィールを読む</summary>{% for b in p.bio %}<p>{{ b }}</p>{% endfor %}</details>{% endif %}</article>
+{% endfor %}</div></div>
+{% endfor %}
+{% if e.cast.cta %}{{ midcta(e.cast.cta) }}
+{% endif %}</div></section>
+{% endif %}
+{% for x in e.extra_sections or [] %}
+<section class="band" id="{{ x.id }}"><div class="wrap">
+<div class="sh"><span class="en">{{ x.en or '' }}</span><span class="jp">{{ x.label }}</span></div>
+<h2>{{ x.heading }}</h2>
+{% if x.body %}{% for p in x.body %}<p>{{ p }}</p>
+{% endfor %}{% endif %}{% if x.cards %}<div class="grid">
+{% for c in x.cards %}<div class="card"><h3>{{ c.title }}</h3><p>{{ c.text }}</p></div>
+{% endfor %}</div>
+{% endif %}{% if x.checklists %}<div class="lists">
+{% for c in x.checklists %}<div><h3>{{ c.title }}</h3><ul class="check">{% for i in c['items'] %}<li>{{ i }}</li>{% endfor %}</ul></div>
+{% endfor %}</div>
+{% endif %}{% if x.note %}<p><b>{{ x.note }}</b></p>
+{% endif %}</div></section>
+{% endfor %}
+{% if e.access %}
+<section class="band" id="access"><div class="wrap">
+{{ sh('access', e.access.label) }}
+<h2>{{ e.access.heading }}</h2>
+<div class="access">
+<div>
+{% if e.access.photo %}<figure><img src="img/{{ e.access.photo }}" alt="{{ e.access.photo_alt }}" width="1200" height="900" loading="lazy"><figcaption>{{ e.access.photo_caption }}</figcaption></figure>
+{% endif %}<p class="addr" style="margin:0">{{ e.access.address }}</p>
+<p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query={{ e.access.map_query | urlencode }}">会場をGoogleマップで開く</a></p>
+</div>
+{% if e.access.parking %}{% set pk = e.access.parking %}<div class="parking">
+<div class="mark"><span class="p" aria-hidden="true">P</span><div><small>{{ pk.landmark_label or pk.title }}</small>{% if pk.landmark %}<b>{{ pk.landmark }}</b>{% endif %}</div></div>
+<ul>{% for i in pk['items'] %}{% if i.startswith('!') %}<li class="warn">{{ i[1:] }}</li>{% else %}<li>{{ i }}</li>{% endif %}{% endfor %}</ul>
+{% if pk.note %}<p class="pnote">{{ pk.note }}</p>{% endif %}
+{% if pk.landmark_url %}<a class="btn" href="{{ pk.landmark_url }}">{{ pk.landmark }}の場所を開く（Googleマップ）</a>{% endif %}
+</div>
+{% endif %}</div>
+</div></section>
+{% endif %}
+{% if e.faq %}
+<section class="band" id="faq"><div class="narrow">
+{{ sh('faq', 'よくある質問') }}
+<h2>はじめての方へ</h2>
+<div class="faqlist">
+{% for f in e.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a | safe }}</p></details>
+{% endfor %}</div></div></section>
+{% endif %}
+{% if e.recruit %}
+<section class="band" id="recruit"><div class="narrow body">
+{{ sh('recruit', e.recruit.label) }}
+<h2>{{ e.recruit.heading }}</h2>
+<p>{{ e.recruit.body }}</p>
+</div></section>
+{% endif %}
+<section class="band apply" id="apply"><div class="narrow">
+{{ sh('apply', '申込・お問い合わせ') }}
+<h2>{{ e.apply.heading or 'お申し込み' }}</h2>
+{% if e.apply.text %}<p>{{ e.apply.text }}</p>
+{% endif %}<div class="btns"><a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a>
+<p class="note">{{ e.apply_note }}{% if e.apply.note %}<br><b>{{ e.apply.note }}</b>{% endif %}</p></div>
+<div class="line">
+<p class="line-head">締切や前日のご案内は、LINEでお届けします</p>
+<p>メールを見逃しがちな方も安心。友だち追加しておくと、申込締切の前とイベント前日にお知らせが届きます。次のイベントの先行案内も。</p>
+<a class="btn line-btn" href="{{ line_url }}">LINEで友だち追加する</a>
+</div>
+<dl class="contact">{% for k, v in e.apply.contact %}<dt>{{ k }}</dt><dd>{% if k == '電話' %}<a href="tel:{{ v | replace('-', '') }}">{{ v }}</a>{% elif k == 'メール' %}<a href="mailto:{{ v }}">{{ v }}</a>{% else %}{{ v }}{% endif %}</dd>{% endfor %}</dl>
+</div></section>
+</main>
+
+<footer><p class="ft">{{ e.title }}{% if e.title_sub %}<span>{{ e.title_sub }}</span>{% endif %}</p><p>{{ fv.date }}｜{{ e.footer.split('｜')[-1] | trim if '｜' in e.footer else e.footer }}</p></footer>
+</div>
+<a class="btn float hide" href="{{ e.apply_url }}">申込はこちら</a>
+<script src="/assets/lp.js"></script>
+</body>
+</html>
