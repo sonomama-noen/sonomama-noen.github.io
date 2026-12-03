@@ -24,6 +24,7 @@ listing:
 
 # シェア画像（1200×630）に載せる文字
 ogp:
+  style: ichiyo            # 一陽来復用のシェア画像（tools/build.py の build_ogp_ichiyo）
   date: 12.21（月）– 22（火）
   time: 17:30開場・18:00開始 〜 冬至の朝
   place: 熊本市西区河内町・河内アカデミー

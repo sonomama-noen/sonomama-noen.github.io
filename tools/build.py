@@ -219,6 +219,102 @@ location.replace(to + location.search);
 """, encoding="utf-8")
 
 
+# ---- 一陽来復まつり用のシェア画像（ogp.style: ichiyo）----
+# デザインシステム「一陽来復まつり2026」の書体（Google Fonts・OFL）を使う。
+# フォントはリポジトリに入れず、初回だけGitHubのgoogle/fontsから ~/.cache/sonomama-fonts に取ってくる。
+FONT_CACHE = pathlib.Path.home() / ".cache" / "sonomama-fonts"
+FONT_SRC = {
+    "mincho": "ofl/shipporiminchob1/ShipporiMinchoB1-ExtraBold.ttf",
+    "gothic": "ofl/zenkakugothicnew/ZenKakuGothicNew-Bold.ttf",
+    "latin": "ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf",
+}
+
+
+def font_path(key):
+    import urllib.request
+    FONT_CACHE.mkdir(parents=True, exist_ok=True)
+    p = FONT_CACHE / (key + ".ttf")
+    if not p.exists():
+        urllib.request.urlretrieve("https://raw.githubusercontent.com/google/fonts/main/" + FONT_SRC[key], p)
+    return p
+
+
+def build_ogp_ichiyo(e):
+    from PIL import Image, ImageDraw, ImageFont
+    img_dir = ROOT / e["slug"] / "img"
+    o = e.get("ogp") or {}
+    fv = e.get("fv") or {}
+    W, H = 1200, 630
+    paper, light, ink, shu = (0xEE, 0xD1, 0xB2), (0xF8, 0xEB, 0xD5), (0x3B, 0x2F, 0x63), (0xC8, 0x45, 0x2F)
+    im = Image.new("RGB", (W, H), paper)
+    d = ImageDraw.Draw(im)
+
+    def f(key, size):
+        ft = ImageFont.truetype(str(font_path(key)), size)
+        if key == "latin":
+            ft.set_variation_by_name("SemiBold Italic")
+        return ft
+
+    # 左：挿絵（太陽を上に）。外枠の内側に収める
+    m, pw = 21, 520
+    hero = Image.open(img_dir / e["images"]["hero"]).convert("RGB")
+    sw = 560
+    sh = round(hero.height * sw / hero.width)
+    hero = hero.resize((sw, sh), Image.LANCZOS).crop((20, 0, 20 + pw, H - 2 * m))
+    im.paste(hero, (m, m))
+    # 太陽の中に縦書きの題字（2字×2列、右の列から）
+    daiji = fv.get("daiji") or ""
+    if len(daiji) == 4:
+        cx, cy, fs = m + sw * 0.5 - 20, m + sh * 0.125, 54
+        ft = f("mincho", fs)
+        for col, chars in enumerate((daiji[:2], daiji[2:])):
+            x = cx + fs / 2 - col * fs
+            for row, ch in enumerate(chars):
+                d.text((x, cy - fs / 2 + row * fs), ch, font=ft, fill=light, anchor="mm")
+    d.line([(m + pw, m), (m + pw, H - m)], fill=ink, width=3)
+
+    # 右：文字
+    x0, right = m + pw + 48, W - 52
+    avail = right - x0
+
+    def fit(text, key, size):
+        while size > 18 and d.textlength(text, font=f(key, size)) > avail:
+            size -= 2
+        return f(key, size)
+
+    d.text((x0, 58), e["kicker"], font=fit(e["kicker"], "gothic", 26), fill=ink)
+    if e.get("title_sub"):
+        d.text((x0, 100), str(e["title_sub"]), font=f("latin", 46), fill=ink)
+    tf = fit(e["title"], "mincho", 84)
+    d.text((x0, 150), e["title"], font=tf, fill=ink)
+    y = 150 + tf.size + 42
+    d.line([(x0, y), (right, y)], fill=ink, width=3)
+    y += 22
+    date = fv.get("date") or o.get("date") or ""
+    df = fit(date, "mincho", 60)
+    d.text((x0, y), date, font=df, fill=shu)
+    y += df.size + 18
+    for k in ("time", "place"):
+        if o.get(k):
+            d.text((x0, y), o[k], font=fit(o[k], "gothic", 25), fill=ink)
+            y += 40
+    # 締切バッジ：朱の地・角を立てる・藍のずらし影・少し傾ける
+    if o.get("badge"):
+        bf = f("gothic", 28)
+        tw = d.textlength(o["badge"], font=bf)
+        bw, bh, sd = int(tw + 44), 60, 5
+        badge = Image.new("RGBA", (bw + sd + 20, bh + sd + 20), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(badge)
+        bd.rectangle([10 + sd, 10 + sd, 10 + sd + bw, 10 + sd + bh], fill=ink)
+        bd.rectangle([10, 10, 10 + bw, 10 + bh], fill=shu)
+        bd.text((10 + bw / 2, 10 + bh / 2), o["badge"], font=bf, fill=light, anchor="mm")
+        badge = badge.rotate(1.5, resample=Image.BICUBIC, expand=True)
+        im.paste(badge, (x0 - 10, y + 22), badge)
+    # 外枠
+    d.rectangle([m - 3, m - 3, W - m + 2, H - m + 2], outline=ink, width=3)
+    im.save(img_dir / "ogp.jpg", quality=90)
+
+
 def build_index(events):
     def sort_key(e):
         return deadline_iso(e) or ""
@@ -250,7 +346,7 @@ def main():
         if q:
             build_qr(e, q)
         if a.ogp or not (ROOT / e["slug"] / "img" / "ogp.jpg").exists():
-            build_ogp(e)
+            (build_ogp_ichiyo if (e.get("ogp") or {}).get("style") == "ichiyo" else build_ogp)(e)
         print(f"{e['slug']}: {url}  QR→ {q}")
     build_index(events)
     build_now(events)
