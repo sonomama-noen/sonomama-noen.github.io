@@ -21,6 +21,8 @@ from jinja2 import Environment, FileSystemLoader
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://sonomama-noen.github.io"
 JST = dt.timezone(dt.timedelta(hours=9))
+# 公式LINEの友だち追加URL（追加経路「詳細ページ」）。イベントシートに line_url: を書くと上書きできる
+LINE_URL = "https://lin.ee/YoSwiT0"
 
 
 def load_events():
@@ -87,7 +89,7 @@ def build_page(e):
     out_dir.mkdir(exist_ok=True)
     url = f"{SITE}/{slug}/"
     tpl = make_env(e).get_template("lp.html.j2")
-    page = tpl.render(e=e, url=url, nav=nav_for(e),
+    page = tpl.render(e=e, url=url, nav=nav_for(e), line_url=e.get("line_url") or LINE_URL,
                       hero_size=image_size(out_dir / "img" / e["images"]["hero"]))
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     return url
@@ -191,7 +193,8 @@ def build_index(events):
                      f'<div class="name">{e["title"]}{e.get("title_sub") or ""}{closed}</div>'
                      f'<div>{l.get("summary", "")}</div></a>')
     tpl = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
-    (ROOT / "index.html").write_text(tpl.replace("{{cards}}", "\n".join(cards)), encoding="utf-8")
+    page = tpl.replace("{{cards}}", "\n".join(cards)).replace("{{line_url}}", LINE_URL)
+    (ROOT / "index.html").write_text(page, encoding="utf-8")
 
 
 def main():

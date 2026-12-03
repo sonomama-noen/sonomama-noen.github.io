@@ -39,6 +39,9 @@ apply_url: https://sonomama-nouen.square.site/product/2026/HSJFRZF2NAJ5GT7XFFN4D
 apply_label: 事前申込・お支払いへ
 apply_note: Squareの申込ページが開きます（カード・Apple Pay・Google Pay）
 
+# 公式LINEの友だち追加ボタン（申込欄に自動で出る）。経路を分けたいときだけ書く
+# line_url: https://lin.ee/YoSwiT0
+
 # 締切（ページ上で「締切まであと◯日」を自動表示）
 deadline: 2026-12-19T23:59:59+09:00
 
