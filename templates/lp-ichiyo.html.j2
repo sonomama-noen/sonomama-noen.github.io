@@ -65,7 +65,7 @@
 {{ sh('fee', e.fees.label) }}
 <h2>{{ e.fees.heading }}</h2>
 <div class="grid">
-{% for c in e.fees.cards %}<div class="card"><span class="tag{% if c.tag_color == 'ochre' %} o{% endif %}">{{ c.tag }}</span><h3>{{ c.title }}</h3><p class="price{% if c.price.endswith('円') %} yen{% endif %}">{{ c.price }}{% if c.price_note %}<small>{{ c.price_note }}</small>{% endif %}</p><p class="muted">{{ c.text }}</p></div>
+{% for c in e.fees.cards %}<div class="card"><span class="tag{% if c.tag_color == 'ochre' %} o{% endif %}">{{ c.tag }}</span><h3>{{ c.title }}</h3><p class="price{% if c.price.endswith('円') %} yen{% endif %}{% if c.price | length > 8 %} long{% endif %}">{{ c.price }}{% if c.price_note %}<small>{{ c.price_note }}</small>{% endif %}</p><p class="muted">{{ c.text }}</p></div>
 {% endfor %}</div>
 {% if e.fees.alert %}<div class="alert"><p>{{ e.fees.alert | fill }}</p></div>
 {% endif %}{% if e.fees.note %}<p class="muted">{{ e.fees.note }}</p>

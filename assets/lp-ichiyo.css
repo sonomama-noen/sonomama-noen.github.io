@@ -85,6 +85,7 @@ img{display:block;max-width:100%;height:auto}
 .card .tag+h3{margin-top:12px;font:700 17px/1.5 var(--gothic)}
 .price{font:800 36px/1.2 var(--mincho);margin-top:2px}
 .price.yen{color:var(--shu)}
+.price.long{font-size:22px;line-height:1.4;margin-top:6px;word-break:auto-phrase}
 .price small{font:700 14px var(--gothic);color:var(--ink);margin-left:8px}
 .muted{font-size:14px;line-height:1.75}
 .alert{margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
