@@ -27,7 +27,7 @@
 
 <header class="band herobg" style="padding-bottom:clamp(28px,4vw,48px){% if e.images.background %};--herobg:url(img/{{ e.images.background }}){% endif %}">
 <div class="wrap hero">
-<figure><img src="img/{{ e.images.hero }}" alt="{{ e.images.hero_alt }}"{% if hero_size %} width="{{ hero_size[0] }}" height="{{ hero_size[1] }}"{% endif %}></figure>
+<figure{% if e.credit %} class="credited"{% endif %}><img src="img/{{ e.images.hero }}" alt="{{ e.images.hero_alt }}"{% if hero_size %} width="{{ hero_size[0] }}" height="{{ hero_size[1] }}"{% endif %}>{% if e.credit %}<figcaption class="credit">{{ e.credit.label }}</figcaption>{% endif %}</figure>
 <div class="herotext">
 <p class="kicker">{{ e.kicker }}</p>
 <h1>{{ e.title }}{% if e.title_sub %}<span>{{ e.title_sub }}</span>{% endif %}</h1>
@@ -52,7 +52,7 @@
 {% endfor %}</div></section>
 {% endif %}
 {% if e.photo_band %}
-<figure class="photo"><img src="img/{{ e.photo_band.image }}" alt="{{ e.photo_band.alt }}" width="1600" height="800" loading="lazy"><figcaption>{{ e.photo_band.caption }}</figcaption></figure>
+<figure class="photo"><img src="img/{{ e.photo_band.image }}" alt="{{ e.photo_band.alt }}" width="1600" height="800" loading="lazy"><figcaption>{{ e.photo_band.caption }}</figcaption>{% if e.credit %}<span class="credit">{{ e.credit.label }}</span>{% endif %}</figure>
 {% endif %}
 {% if e.fees %}
 <section class="band" id="fee"><div class="wrap">
@@ -123,21 +123,21 @@
 </div></section>
 {% endif %}
 <section class="band cta" id="apply"><div class="wrap">
-<h2>お申し込み</h2>
+<h2>{{ e.apply.heading or "お申し込み" }}</h2>
 {% if e.apply.text %}<p>{{ e.apply.text }}</p>
 {% endif %}<a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a>
 {% if e.apply.note %}<span class="note">{{ e.apply.note }}</span>
 {% endif %}<div class="line">
-<p class="line-head">締切や前日のご案内は、LINEでお届けします</p>
-<p>メールを見逃しがちな方も安心。友だち追加しておくと、申込締切の前とイベント前日にお知らせが届きます。次のイベントの先行案内も。</p>
+<p class="line-head">{{ e.apply.line_head or "締切や前日のご案内は、LINEでお届けします" }}</p>
+<p>{{ e.apply.line_text or "メールを見逃しがちな方も安心。友だち追加しておくと、申込締切の前とイベント前日にお知らせが届きます。次のイベントの先行案内も。" }}</p>
 <a class="btn line-btn" href="{{ line_url }}">LINEで友だち追加する</a>
 </div>
 <dl class="contact">{% for k, v in e.apply.contact %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
 </div></section>
 </main>
 
-<footer>{{ e.footer }}</footer>
-<a class="btn float hide" href="{{ e.apply_url }}">申込はこちら</a>
+<footer>{{ e.footer }}{% if e.credit %}<br><span class="credit-note">{{ e.credit.label }}{% if e.credit.url %}（<a href="{{ e.credit.url }}">{{ e.credit.url_label or e.credit.url }}</a>）{% endif %}</span>{% endif %}</footer>
+<a class="btn float hide" href="{{ e.apply_url }}">{{ e.float_label or "申込はこちら" }}</a>
 <script src="/assets/lp.js"></script>
 </body>
 </html>

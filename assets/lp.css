@@ -105,3 +105,8 @@ footer{text-align:center;padding:28px 18px;font-size:13px;color:var(--sub)}
 .float.hide{opacity:0;transform:translateY(12px);pointer-events:none}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero figure{max-width:520px}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+/* photo credit (photographer's name over the picture) */
+.hero figure.credited{position:relative}
+.credit{position:absolute;right:10px;bottom:8px;font-size:12px;font-weight:500;color:#fff;text-shadow:0 1px 3px #000a;pointer-events:none}
+.photo .credit{right:max(5vw,18px);bottom:16px}
+.credit-note{font-size:12px}
