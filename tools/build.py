@@ -65,11 +65,11 @@ def nav_for(e):
     nav = []
     if e.get("about"): nav.append(("about", e["about"].get("nav", e["about"]["label"])))
     if e.get("fees"): nav.append(("fee", "料金"))
-    if e.get("schedule"): nav.append(("schedule", "タイムスケジュール"))
+    if e.get("schedule"): nav.append(("schedule", e["schedule"].get("nav", "タイムスケジュール")))
     if e.get("cast"): nav.append(("cast", e["cast"].get("nav", "出演者")))
     for x in e.get("extra_sections") or []:
         nav.append((x["id"], x.get("nav", x["label"])))
-    if e.get("access"): nav.append(("access", "会場・駐車場"))
+    if e.get("access"): nav.append(("access", e["access"].get("nav", "会場・駐車場")))
     if e.get("faq"): nav.append(("faq", "よくある質問"))
     nav.append(("apply", "申込・お問い合わせ"))
     return nav
