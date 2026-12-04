@@ -154,6 +154,10 @@ def build_ogp(e):
     hw = min(int(H * hero.width / hero.height), 600)
     hero = hero.resize((int(H * hero.width / hero.height), H), Image.LANCZOS).crop((0, 0, hw, H))
     im.paste(hero, (0, 0))
+    if e.get("credit"):  # 写真のクレジットを写真の右下に入れる
+        cf = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc", 18, index=0)
+        ImageDraw.Draw(im).text((hw - 14, H - 14), e["credit"]["label"], font=cf, fill="white",
+                                anchor="rd", stroke_width=2, stroke_fill=(0, 0, 0))
     serif = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"
     sans = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
     f = lambda p, s: ImageFont.truetype(p, s, index=0)

@@ -42,8 +42,14 @@ theme:
 
 images:
   hero: hero.jpg
-  hero_alt: 枝に実ったみかんと、かごいっぱいのみかん、みかん畑の丘と太陽のイラスト
-  background: kawachi.jpg
+  hero_alt: 枝にいくつも実った、そのまま農園のみかん
+  background: orchard.jpg
+
+# 写真のクレジット（写真の上と、ページの一番下に出る）
+credit:
+  label: "写真：野田ちか子"
+  url: https://note.com/chikakonoda/
+  url_label: note
 
 facts:
   - [開催日, 毎週日曜日（平日も受付できる日があります）]
@@ -61,9 +67,9 @@ about:
     - ぜひ畑で木から採って、その場で食べてみてください。いつものみかんとの違いは、ひと口でわかります。
 
 photo_band:
-  image: kawachi.jpg
-  alt: 紅葉がまじる河内の山とみかん畑
-  caption: 山とみかん畑に囲まれた、熊本・河内の里山
+  image: orchard.jpg
+  alt: 枝いっぱいにみかんが実った、そのまま農園のみかんの木
+  caption: そのまま農園のみかんの木
 
 fees:
   label: 料金
