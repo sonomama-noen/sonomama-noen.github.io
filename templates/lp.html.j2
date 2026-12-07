@@ -27,7 +27,7 @@
 
 <header class="band herobg" style="padding-bottom:clamp(28px,4vw,48px){% if e.images.background %};--herobg:url(img/{{ e.images.background }}){% endif %}">
 <div class="wrap hero">
-<figure{% if e.credit %} class="credited"{% endif %}><img src="img/{{ e.images.hero }}" alt="{{ e.images.hero_alt }}"{% if hero_size %} width="{{ hero_size[0] }}" height="{{ hero_size[1] }}"{% endif %}>{% if e.credit %}<figcaption class="credit">{{ e.credit.label }}</figcaption>{% endif %}</figure>
+<figure><img src="img/{{ e.images.hero }}" alt="{{ e.images.hero_alt }}"{% if hero_size %} width="{{ hero_size[0] }}" height="{{ hero_size[1] }}"{% endif %}></figure>
 <div class="herotext">
 <p class="kicker">{{ e.kicker }}</p>
 <h1>{{ e.title }}{% if e.title_sub %}<span>{{ e.title_sub }}</span>{% endif %}</h1>
@@ -52,7 +52,7 @@
 {% endfor %}</div></section>
 {% endif %}
 {% if e.photo_band %}
-<figure class="photo"><img src="img/{{ e.photo_band.image }}" alt="{{ e.photo_band.alt }}" width="1600" height="800" loading="lazy"><figcaption>{{ e.photo_band.caption }}</figcaption>{% if e.credit %}<span class="credit">{{ e.credit.label }}</span>{% endif %}</figure>
+<figure class="photo"><img src="img/{{ e.photo_band.image }}" alt="{{ e.photo_band.alt }}" width="1600" height="800" loading="lazy"><figcaption>{{ e.photo_band.caption }}</figcaption></figure>
 {% endif %}
 {% if e.fees %}
 <section class="band" id="fee"><div class="wrap">

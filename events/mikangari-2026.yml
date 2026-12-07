@@ -44,7 +44,7 @@ images:
   hero_alt: 枝にいくつも実った、そのまま農園のみかん
   background: orchard.jpg
 
-# 写真のクレジット（写真の上と、ページの一番下に出る）
+# 写真のクレジット（ページの一番下に出る。写真の上には出さない：野田さんの希望）
 credit:
   label: "写真：野田ちか子"
   url: https://note.com/chikakonoda/
