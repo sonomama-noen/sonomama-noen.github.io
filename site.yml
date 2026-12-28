@@ -1,0 +1,35 @@
+# トップページ（/）と英語ページ（/en/）に出す、イベント以外の内容。
+# 直したら python3 tools/build.py を実行する。
+
+people:
+  # photo: に /assets/img/ のファイル名を書くと、顔写真が出る（撮影後に足す）
+  - name: 八木 博
+    call: 八木さん
+    role: 農園オーナー／河内アカデミー主宰
+    text: 東京大学で工学博士を取り、三菱化成をへてシリコンバレーで25年。いまは河内で、みかんの畑に立っています。
+    name_en: Hiroshi Yagi
+    role_en: Owner of the farm, head of Kawachi Academy
+    text_en: A PhD in engineering from the University of Tokyo, then Mitsubishi Kasei, then 25 years in Silicon Valley. These days, a mikan orchard.
+  - name: 大塚 智子
+    call: ももちゃん
+    role: 農園代表（CEO）
+    text: 上映会やおまつりなど、人が集まる場をつくっています。イベントのことは、まずももちゃんへ。
+    name_en: Tomoko Otsuka (Momo)
+    role_en: CEO
+    text_en: The person behind the gatherings here, from film screenings to seasonal festivals.
+  - name: 井本 慶太郎
+    call: けいちゃん
+    role: グロース責任者（CGO）／河内アカデミー副主宰
+    text: 農園の商品と活動を、外へ届ける係。英語でのお問い合わせも受けています。
+    name_en: Keitaro Imoto
+    role_en: CGO, vice president of Kawachi Academy
+    text_en: Connects the farm with people elsewhere, and answers email in English.
+
+# これまでの催し（新しい順）
+past:
+  - ["2026年12月21〜22日", 一陽来復まつり2026, /ichiyo-2026/]
+  - ["2026年11月8日", "鈴木宣弘先生 講演会 菊池の自然栽培を「点」から「面」へ（菊池市文化会館）", ""]
+  - ["2026年11月7日", "鈴木宣弘先生 講演会 地域と命を育む「そのまま農園」の挑戦", ""]
+  - ["2026年10月19日", 2026 菊まつり「産霊・産巣日 むすひ」, ""]
+  - ["2026年10月18日", "映画上映会「未来へつなぐ命 〜森と水〜」", ""]
+  - ["2026年10月10日", AIエージェント実践体験会, ""]

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+{% include "_site_head.html.j2" %}</head>
+<body>
+<header class="top"><a class="brand" href="/">そのまま農園<span>河内アカデミー</span></a>
+<nav aria-label="メニュー"><a href="/#farm">農園</a><a href="/#academy">アカデミー</a><a href="/events/" aria-current="page">イベント</a><a href="/#shop">買う</a><a href="/#access">行き方</a><a href="/en/" lang="en">English</a></nav></header>
+<main>
+<section class="page"><div class="wrap">
+<h1>イベント</h1>
+<div class="events">
+{% include "_event_cards.html.j2" %}</div>
+<p><a class="btn green" href="{{ line_url }}">LINEで新しいイベントを受け取る</a></p>
+</div></section>
+<section class="academy past"><div class="wrap">
+<h2>これまでの催し</h2>
+<ul>{% for d, name, url in past %}<li><time>{{ d }}</time>{% if url %}<a href="{{ url }}">{{ name }}</a>{% else %}<span>{{ name }}</span>{% endif %}</li>
+{% endfor %}</ul>
+</div></section>
+</main>
+{% include "_site_foot.html.j2" %}</body>
+</html>

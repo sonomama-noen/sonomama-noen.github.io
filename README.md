@@ -10,7 +10,7 @@ https://sonomama-noen.github.io/
 | QR用の転送URL | `/q/<qr>/`（チラシのQRには必ずこちらを入れる） |
 | チラシ用QR画像 | `/<slug>/img/qr.png` |
 | シェア画像（LINE・Facebook用 1200×630） | `/<slug>/img/ogp.jpg` |
-| トップのイベント一覧 | `/` |
+| イベント一覧 | `/events/`（トップ `/` の「いま行けるイベント」にも出る） |
 | いま受付中のイベントへの転送（公式LINE用） | `/q/now/`（開始日の翌日に次のイベントへ自動で切り替わる。イベントシートの `start:` が必要） |
 
 ## 流れ
@@ -41,7 +41,9 @@ python3 tools/line_messages.py <slug> deadline # 1本だけ
 
 - `events/` … イベントシート
 - `templates/lp.html.j2` … 詳細ページのテンプレート
-- `templates/index.html` … トップページのテンプレート
+- `site.yml` … トップと英語ページに出す人物紹介・これまでの催し
+- `templates/home.html.j2`, `events.html.j2`, `en.html.j2` … トップ・イベント一覧・英語ページのテンプレート（`_site_*.j2` と `_event_cards.html.j2` は共通部品）
+- `assets/site.css`, `assets/site.js` … 上の3ページのデザインと、終わったイベントを隠す動き
 - `assets/lp.css`, `assets/lp.js` … 詳細ページ共通のデザインと動き（締切カウント・申込ボタン）
 - `tools/build.py` … 生成スクリプト
 

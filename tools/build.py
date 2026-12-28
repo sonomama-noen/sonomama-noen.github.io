@@ -7,7 +7,9 @@
   /<slug>/img/qr.png        チラシ用のQR（転送URL入り）
   /q/<qr>/index.html        QR用の転送URL（飛び先は redirect: で変えられる）
 共通:
-  /index.html               イベント一覧
+  /index.html               トップ（農園・アカデミーの紹介。内容は site.yml と templates/home.html.j2）
+  /events/index.html        イベント一覧
+  /en/index.html            英語ページ
   /q/now/index.html         いま受付中のイベントへの転送（公式LINE用。開始の翌日に次のイベントへ自動で切り替わる）
 
 使い方:
@@ -216,12 +218,12 @@ def build_now(events):
 <meta name="robots" content="noindex">
 <script>
 var ev = {json.dumps(items, ensure_ascii=False)};
-var now = Date.now(), to = "/";
+var now = Date.now(), to = "/events/";
 for (var i = 0; i < ev.length; i++) {{ if (now < Date.parse(ev[i].until)) {{ to = ev[i].url; break; }} }}
 location.replace(to + location.search);
 </script>
 </head>
-<body><p><a href="/">受付中のイベントはこちら</a></p></body>
+<body><p><a href="/events/">受付中のイベントはこちら</a></p></body>
 </html>
 """, encoding="utf-8")
 
@@ -322,24 +324,38 @@ def build_ogp_ichiyo(e):
     im.save(img_dir / "ogp.jpg", quality=90)
 
 
-def build_index(events):
+def build_site(events):
+    """トップ（/）、イベント一覧（/events/）、英語ページ（/en/）を作る。内容は site.yml とイベントシート。"""
+    conf = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8"))
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=False)
+
     def sort_key(e):
-        # 終了したイベントは後ろへ。締切のないイベントは開始日で並べる
+        # 締切のないイベントは開始日で並べる
         start = e.get("start")
-        return (e.get("status") == "closed",
-                deadline_iso(e) or (start.isoformat() if isinstance(start, dt.datetime) else ""))
-    cards = []
+        return deadline_iso(e) or (start.isoformat() if isinstance(start, dt.datetime) else "")
+    opened = []
     for e in sorted(events, key=sort_key):
-        if e.get("status") == "hidden":
+        if e.get("status") in ("closed", "hidden"):
             continue
-        l = e.get("listing") or {}
-        closed = ' <span style="color:#6b6257">（受付終了）</span>' if e.get("status") == "closed" else ""
-        cards.append(f'<a class="card" href="/{e["slug"]}/"><div class="date">{l.get("date", "")}</div>'
-                     f'<div class="name">{e["title"]}{e.get("title_sub") or ""}{closed}</div>'
-                     f'<div>{l.get("summary", "")}</div></a>')
-    tpl = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
-    page = tpl.replace("{{cards}}", "\n".join(cards)).replace("{{line_url}}", LINE_URL)
-    (ROOT / "index.html").write_text(page, encoding="utf-8")
+        start = e.get("start")
+        # 開始の翌日になったら、ブラウザ側で一覧から隠す
+        opened.append({**e, "_until": (start + dt.timedelta(days=1)).isoformat()
+                       if isinstance(start, dt.datetime) else None})
+    common = {**conf, "events_open": opened, "line_url": LINE_URL, "site": SITE,
+              "mikan_open": any(e["slug"].startswith("mikangari") for e in opened)}
+    pages = [
+        ("/", "home.html.j2", "ja", "そのまま農園｜河内アカデミー（熊本市西区河内町）",
+         "耕さず、草も取らず、肥料も農薬も使わない。熊本市河内町のみかんの実験農園「そのまま農園」と、学びの場「河内アカデミー」のサイトです。"),
+        ("/events/", "events.html.j2", "ja", "イベント｜そのまま農園・河内アカデミー",
+         "そのまま農園・河内アカデミー（熊本市西区河内町）で受付中のイベントと、これまでの催し。"),
+        ("/en/", "en.html.j2", "en", "Sonomama Farm | Kawachi Academy, Kumamoto, Japan",
+         "An experimental mikan orchard in Kumamoto, Japan. No tilling, no weeding, no fertilizer, no pesticides."),
+    ]
+    for path, tpl, lang, title, desc in pages:
+        out = ROOT / path.strip("/")
+        out.mkdir(exist_ok=True)
+        (out / "index.html").write_text(
+            env.get_template(tpl).render(**common, path=path, lang=lang, title=title, desc=desc), encoding="utf-8")
 
 
 def main():
@@ -358,7 +374,7 @@ def main():
         if a.ogp or not (ROOT / e["slug"] / "img" / "ogp.jpg").exists():
             (build_ogp_ichiyo if (e.get("ogp") or {}).get("style") == "ichiyo" else build_ogp)(e)
         print(f"{e['slug']}: {url}  QR→ {q}")
-    build_index(events)
+    build_site(events)
     build_now(events)
 
 

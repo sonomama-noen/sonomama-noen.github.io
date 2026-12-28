@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+{% include "_site_head.html.j2" %}</head>
+<body>
+<header class="top"><a class="brand" href="/">そのまま農園<span>河内アカデミー</span></a>
+<nav aria-label="メニュー"><a href="#farm">農園</a><a href="#academy">アカデミー</a><a href="/events/">イベント</a><a href="#shop">買う</a><a href="#access">行き方</a><a href="/en/" lang="en">English</a></nav></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<div class="words">
+<h1>1日1回の<br>見守りが仕事。<br>あとは収穫。</h1>
+<p>耕さず、草も取らず、肥料も農薬も使わない。熊本市河内町の里山にある、みかんの実験農園です。</p>
+<p class="acts"><a class="btn" href="#now">いま行けるイベント</a><a class="btn line" href="https://sonomama-nouen.square.site/">オンラインショップ</a></p>
+</div>
+<img class="tree" src="/mikangari-2026/img/hero.jpg" width="900" height="1055" alt="枝にいくつも実った、そのまま農園のみかん">
+</div></section>
+
+<section class="soil" id="farm"><div class="wrap">
+<h2>土1cmに100年。<br>地球が育てた土を、未来へ。</h2>
+<div class="two">
+<div>
+<p>そのまま農園は、自然栽培「Falonism（ファロニズム）」の実験農園です。畑に手を加えるのをやめて、土と木がもともと持っている力にまかせています。</p>
+<p>草は抜かずに、踏み倒す。人がするのは、毎日見てまわることと、実ったものを採ること。みかんのほかに、レモンや梅、山椒、バラも育つ、歩ける畑です。</p>
+<p><a class="more" href="/mikangari-2026/">みかん狩りの案内を見る</a></p>
+</div>
+<ul class="dont"><li>耕さない</li><li>草を取らない</li><li>肥料を使わない</li><li>農薬を使わない</li></ul>
+</div>
+</div></section>
+
+<img class="wide" src="/mikangari-2026/img/orchard.jpg" width="1600" height="800" loading="lazy" alt="枝いっぱいに実がついた、そのまま農園のみかんの木">
+
+<section id="now"><div class="wrap">
+<h2>いま行けるイベント</h2>
+<div class="events">
+{% include "_event_cards.html.j2" %}</div>
+<p><a class="more" href="/events/">これまでの催しも見る</a></p>
+</div></section>
+
+<section class="academy" id="academy"><div class="wrap">
+<h2>知識を、<br>生きる力に。</h2>
+<div class="two">
+<div>
+<h3>河内アカデミー</h3>
+<p>傷んでいたみかんの集荷場を、2年かけて手直しした学びの場です。食と農の講演会、映画の上映会、季節のおまつりを開いています。</p>
+<dl><dt>2階</dt><dd>イベントスペース。講演会や上映会、ライブの会場です。</dd>
+<dt>1階</dt><dd>カフェ・キッチン「アメツチノメグミ」。いまは主にイベントの日に開けています。</dd></dl>
+</div>
+<img src="/mikangari-2026/img/building.jpg" width="1200" height="900" loading="lazy" alt="緑の外壁の河内アカデミー。1階がカフェ">
+</div>
+</div></section>
+
+<section id="people"><div class="wrap">
+<h2>畑と場をあずかる3人</h2>
+<div class="people">
+{% for p in people %}<article>{% if p.photo %}<img src="/assets/img/{{ p.photo }}" alt="{{ p.name }}" loading="lazy">{% endif %}
+<h3>{{ p.name }}<small>{{ p.call }}</small></h3>
+<p class="role">{{ p.role }}</p>
+<p>{{ p.text }}</p></article>
+{% endfor %}</div>
+</div></section>
+
+<section class="shop" id="shop"><div class="wrap">
+<h2>家に届く、農園のもの</h2>
+<div class="goods">
+<a href="https://sonomama-nouen.square.site/"><img src="/assets/img/nuka.jpg" alt="糠のよろこびの袋と、器に盛った米ぬか" loading="lazy"><h3>糠のよろこび</h3><p>農薬・化学肥料を使わずに育てた熊本県産米の米ぬか。低温真空乾燥で、そのまま食べられます。</p><p class="price">380g 3,000円</p></a>
+<a href="https://sonomama-nouen.square.site/"><img src="/assets/img/archive.jpg" alt="鈴木宣弘先生 講演会アーカイブ" loading="lazy"><h3>鈴木宣弘先生 講演会の録画</h3><p>2026年11月に河内と菊池で開いた、日本の食と農を考える講演会。オンラインで見られます。</p><p class="price">1本 3,000円／2本セット 5,000円</p></a>
+</div>
+<p><a class="btn" href="https://sonomama-nouen.square.site/">ショップを開く</a></p>
+<p class="small">みかんと米ぬかの蒸留水「キモチヨロコビ」「ココロヨロコビ」は、河内アカデミーでの手渡しのみです。</p>
+</div></section>
+
+<section class="join"><div class="wrap two">
+<div><h2>一緒に場をつくる人へ</h2>
+<p>イベントの手伝い、ごはんやお菓子づくり、企画。来られるときに、できることで加わる仲間を募集しています。</p>
+<p>会場づくりや催しへの協賛・ご支援も、個人・企業・団体を問わず歓迎です。物や技術での応援も助かります。</p>
+<p><a class="more" href="mailto:connecthearts82@gmail.com">ももちゃん（大塚）にメールする</a><br><span class="small">connecthearts82@gmail.com</span></p></div>
+<div class="lineup"><h2>採れごろは、LINEで</h2>
+<p>友だち追加すると、新しいイベントと締切前のお知らせが届きます。</p>
+<p><a class="btn green" href="{{ line_url }}">LINEで友だち追加</a></p></div>
+</div></section>
+
+<section id="access"><div class="wrap">
+<h2>行き方</h2>
+<div class="two">
+<div><p class="addr">〒861-5346<br>熊本県熊本市西区河内町河内85<br>河内アカデミー</p>
+<p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B3%E5%86%85%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%83%BC+%E7%86%8A%E6%9C%AC%E5%B8%82%E8%A5%BF%E5%8C%BA%E6%B2%B3%E5%86%85%E7%94%BA%E6%B2%B3%E5%86%8585">Googleマップで開く</a></p></div>
+<div><h3>駐車場</h3><p>目印は「だいら水車小屋」。道を挟んだ向かい側にとめられます。水車小屋と自動販売機の前は空けておいてください。台数が限られるので、乗り合わせだと助かります。</p>
+<p>催しによって会場が違うことがあります。各イベントのページで確かめてください。</p></div>
+</div></div></section>
+</main>
+{% include "_site_foot.html.j2" %}</body>
+</html>

@@ -1,0 +1,7 @@
+{% for e in events_open %}<a class="event" href="/{{ e.slug }}/"{% if e._until %} data-until="{{ e._until }}"{% endif %}>
+<img src="/{{ e.slug }}/img/{{ e.images.hero }}" alt="" loading="lazy">
+<div><p class="when">{{ e.listing.date }}</p>
+<h3>{{ e.title }}</h3>
+<p>{{ e.listing.summary }}</p>
+<span class="more">くわしく見る</span></div></a>
+{% endfor %}<p class="none"{% if events_open %} hidden{% endif %}>いま受付中のイベントはありません。次の催しは、LINEでいちばん早くお知らせします。</p>

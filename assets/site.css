@@ -1,0 +1,110 @@
+/* トップ・イベント一覧・英語ページのデザイン（イベント詳細ページは lp.css）
+   名刺の絵がもと：薄緑の空、草の線、土の断面、みかんの輪切り、建物の青緑 */
+:root{color-scheme:light;--sky:#e3ecd4;--grass:#a7c97a;--leaf:#2f4a22;--moss:#4c6e39;--soil:#6d4b30;--teal:#2f6b67;--mikan:#d9661a;--cream:#fbf6d2;--ink:#24301d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.85 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:clamp(56px,8vw,104px) 0}
+h1,h2,.brand{font-family:"Yuji Syuku","Hiragino Mincho ProN",serif;font-weight:400;color:var(--leaf);text-wrap:balance}
+h1{font-size:clamp(38px,6.2vw,76px);line-height:1.3;margin:0 0 20px}
+h2{font-size:clamp(29px,4vw,46px);line-height:1.4;margin:0 0 28px}
+h1,h2{word-break:auto-phrase}
+:lang(en) :is(h1,h2,.brand,.dont){letter-spacing:-.05em}
+h3{font-size:21px;line-height:1.5;margin:0 0 8px}
+p{margin:0 0 16px;max-width:36em}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--mikan);outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;border-radius:6px;background:var(--mikan);background:#b9500f;color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#983f08}
+.btn.line{background:none;color:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf)}
+.btn.line:hover{background:var(--leaf);color:#fff}
+.btn.green{background:#057a37}.btn.green:hover{background:#045f2b}
+.more{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--mikan)}
+.small,.credit{font-size:14px}
+/* 上の帯 */
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:4px 24px;padding:8px max(20px,calc((100% - 1160px)/2));background:var(--sky)}
+.brand{font-size:23px;line-height:1.2;text-decoration:none;white-space:nowrap;margin:0}
+.brand span{font:500 13px "Zen Kaku Gothic New",sans-serif;margin-left:10px;letter-spacing:0}
+nav{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:10px 12px;font-size:15px;font-weight:500;text-decoration:none}
+nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--mikan);text-decoration-thickness:3px}
+/* 1枚目：空と草 */
+.hero{background:var(--sky);padding:0;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .words{padding:clamp(32px,6vw,88px) 0 clamp(72px,9vw,128px)}
+.hero .words p{font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.tree{width:100%;height:min(660px,74vh);min-height:440px;object-fit:cover;border-radius:300px 300px 0 0}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='34'%3E%3Cpath d='M0 34 9 6l7 28zM13 34 25 0l7 34zM29 34 41 11l7 23z' fill='%23a7c97a'/%3E%3C/svg%3E") repeat-x bottom/48px 34px}
+/* 土の断面 */
+.soil{background:var(--soil);color:#fff;border-top:10px solid var(--grass);position:relative;overflow:hidden}
+.soil::before{content:"";position:absolute;inset:0 0 auto;height:clamp(48px,7vw,96px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M40 0q8 60-8 130m4-70q20 22 28 62M160 0q-8 50 8 96m-5-40q-20 18-28 52M290 0q12 70-4 150m3-60q22 16 30 48M380 0q-6 34 6 70'/%3E%3C/svg%3E") repeat-x top/420px 300px}
+.soil .wrap{position:relative}
+.soil h2{color:var(--cream)}
+.dont{list-style:none;margin:0;padding:0;font:400 clamp(24px,2.8vw,34px)/1.3 "Yuji Syuku",serif}
+.dont li{padding:14px 0;border-bottom:1px solid #ffffff55}
+.dont li:first-child{padding-top:0}
+.wide{width:100%;height:clamp(240px,42vw,560px);object-fit:cover}
+/* イベント */
+.events{display:grid;gap:20px;margin-bottom:32px}
+.event{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;text-decoration:none;background:#f1f6e8}
+.event img{width:100%;height:220px;object-fit:cover}
+.event>div{padding:20px 20px 20px 0}
+.event h3{font:400 clamp(24px,2.8vw,32px)/1.35 "Yuji Syuku",serif;color:var(--leaf)}
+.event p{margin-bottom:8px}
+.when{font-weight:700;color:#a8470b}
+.event:hover .more{text-decoration-thickness:4px}
+/* アカデミー：建物の色とみかんの輪切り */
+.academy{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.academy::before{content:"";position:absolute;width:clamp(220px,34vw,440px);aspect-ratio:1;right:-4%;top:0;transform:translateY(-52%) rotate(22deg);background:url(icon.svg) center/contain no-repeat}
+.academy .wrap{position:relative}
+.academy h2{color:#fff;font:700 clamp(32px,5vw,58px)/1.35 "Zen Kaku Gothic New",sans-serif;max-width:62%}
+.academy h3{font-size:26px}
+.academy dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:24px 0 0}
+.academy dt{font-weight:700;color:var(--cream)}.academy dd{margin:0}
+.past ul{list-style:none;margin:0;padding:0}
+.past li{display:grid;grid-template-columns:12em 1fr;gap:4px 20px;padding:14px 0;border-bottom:1px solid #ffffff55}
+/* 人 */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.people img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:18px}
+.people h3{font-size:25px;margin:0}
+.people small{font-size:15px;font-weight:500;margin-left:12px;color:var(--moss)}
+.role{font-size:15px;font-weight:700;color:var(--moss)}
+/* ショップ */
+.shop{background:var(--sky)}
+.goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-bottom:32px}
+.goods a{text-decoration:none}
+.goods img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px}
+.goods img[src$="archive.jpg"]{object-fit:contain;background:#fdfcf5}
+.goods a:hover h3{text-decoration:underline;text-decoration-color:var(--mikan)}
+.price{font-weight:700}
+.join h2{font-size:clamp(26px,3vw,36px);margin-bottom:16px}
+#access{background:#f1f6e8}
+.addr{font-size:19px;font-weight:500}
+.page{padding-top:clamp(40px,6vw,72px)}
+footer{background:var(--leaf);color:#fff;padding:52px 0 40px}
+footer .brand{color:#fff;font-size:28px;margin-bottom:16px}
+.links{display:flex;flex-wrap:wrap;gap:6px 24px;max-width:none}
+.links a{padding:6px 0}
+@media(max-width:820px){
+body{font-size:16px}
+.top{flex-wrap:wrap;padding:10px 20px 2px}
+nav{width:calc(100% + 24px);margin-inline:-12px}
+nav a{padding:9px 9px;font-size:14px}
+html{scroll-padding-top:100px}
+.two,.goods,.people{grid-template-columns:minmax(0,1fr)}
+.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+.hero .words{padding:32px 0 28px}
+.tree{height:380px;min-height:0;object-position:50% 40%}
+.event{grid-template-columns:minmax(0,1fr);gap:0}
+.event>div{padding:18px 20px 22px}
+.academy h2{max-width:none;font-size:30px}
+.academy::before{width:170px;right:-34px}
+.soil h2{font-size:26px}
+.past li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

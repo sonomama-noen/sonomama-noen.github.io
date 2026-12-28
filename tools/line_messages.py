@@ -171,7 +171,7 @@ def build(e):
         "",
         "次のイベントも準備中です。決まりしだい、このLINEで先にお知らせします。",
         "▼これからのイベント",
-        f"{SITE}/?from=line",
+        f"{SITE}/events/?from=line",
     ]).strip()
 
     # 送る日時の目安（自動送信で使う）
