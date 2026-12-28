@@ -324,7 +324,10 @@ def build_ogp_ichiyo(e):
 
 def build_index(events):
     def sort_key(e):
-        return deadline_iso(e) or ""
+        # 終了したイベントは後ろへ。締切のないイベントは開始日で並べる
+        start = e.get("start")
+        return (e.get("status") == "closed",
+                deadline_iso(e) or (start.isoformat() if isinstance(start, dt.datetime) else ""))
     cards = []
     for e in sorted(events, key=sort_key):
         if e.get("status") == "hidden":

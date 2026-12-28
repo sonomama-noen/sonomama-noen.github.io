@@ -26,8 +26,11 @@
 {% macro sh(id, label) -%}
 <div class="sh"><span class="en">{{ en.get(id, '') }}</span><span class="jp">{{ label }}</span></div>
 {%- endmacro %}
+{# status: closed のときは、申込ボタン・料金・よくある質問を出さず、終了のお知らせに切り替える #}
+{%- set closed = e.status == 'closed' -%}
+{%- set events_url = 'https://sonomama-noen.github.io/' -%}
 {% macro midcta(msg) -%}
-<div class="midcta"><a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a><p>{{ msg | fill }}</p></div>
+{% if e.status != 'closed' %}<div class="midcta"><a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a><p>{{ msg | fill }}</p></div>{% endif %}
 {%- endmacro %}
 {% set fv = e.fv or {} %}
 <div class="frame">
@@ -44,13 +47,15 @@
 {% if fv.times %}<p class="times">{{ fv.times }}</p>{% endif %}
 {% if fv.place %}<p class="place">{{ fv.place }}</p>{% endif %}
 </div>
-<a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a>
+{% if closed %}<p class="fvnote" style="font-size:17px;color:var(--shu)">このまつりは終了しました。<br>ご参加ありがとうございました。</p>
+<a class="btn" href="{{ events_url }}">これからのイベントを見る</a>
+{% else %}<a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a>
 <p class="fvnote">{{ fv.note }}{{ '{count}' | fill }}</p>
-</div>
+{% endif %}</div>
 </header>
 
 <nav class="nav" aria-label="ページ内リンク">
-{% for id, label in nav %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}
+{% for id, label in nav if not (closed and id in ('fee', 'faq')) %}<a href="#{{ id }}">{{ 'お問い合わせ' if closed and id == 'apply' else label }}</a>{% endfor %}
 </nav>
 
 <main>
@@ -60,7 +65,7 @@
 {% for p in e.about.body %}<p>{{ p }}</p>
 {% endfor %}</div></section>
 {% endif %}
-{% if e.fees %}
+{% if e.fees and not closed %}
 <section class="band" id="fee"><div class="wrap">
 {{ sh('fee', e.fees.label) }}
 <h2>{{ e.fees.heading }}</h2>
@@ -131,7 +136,7 @@
 {% endif %}</div>
 </div></section>
 {% endif %}
-{% if e.faq %}
+{% if e.faq and not closed %}
 <section class="band" id="faq"><div class="narrow">
 {{ sh('faq', 'よくある質問') }}
 <h2>はじめての方へ</h2>
@@ -147,15 +152,20 @@
 </div></section>
 {% endif %}
 <section class="band apply" id="apply"><div class="narrow">
-{{ sh('apply', '申込・お問い合わせ') }}
-<h2>{{ e.apply.heading or 'お申し込み' }}</h2>
+{{ sh('apply', 'お問い合わせ' if closed else '申込・お問い合わせ') }}
+{% if closed %}<h2>ご参加ありがとうございました</h2>
+<p>一夜をともにしてくださった皆さま、ありがとうございました。このまつりのお申し込みは終了しています。</p>
+<div class="btns"><a class="btn" href="{{ events_url }}">これからのイベントを見る</a></div>
+{% else %}<h2>{{ e.apply.heading or 'お申し込み' }}</h2>
 {% if e.apply.text %}<p>{{ e.apply.text }}</p>
 {% endif %}<div class="btns"><a class="btn" href="{{ e.apply_url }}">{{ e.apply_label }}</a>
 <p class="note">{{ e.apply_note }}{% if e.apply.note %}<br><b>{{ e.apply.note }}</b>{% endif %}</p></div>
-<div class="line">
-<p class="line-head">締切や前日のご案内は、LINEでお届けします</p>
+{% endif %}<div class="line">
+{% if closed %}<p class="line-head">次のイベントは、LINEでお知らせします</p>
+<p>友だち追加しておくと、そのまま農園・河内アカデミーのイベントのお知らせが届きます。</p>
+{% else %}<p class="line-head">締切や前日のご案内は、LINEでお届けします</p>
 <p>メールを見逃しがちな方も安心。友だち追加しておくと、申込締切の前とイベント前日にお知らせが届きます。次のイベントの先行案内も。</p>
-<a class="btn line-btn" href="{{ line_url }}">LINEで友だち追加する</a>
+{% endif %}<a class="btn line-btn" href="{{ line_url }}">LINEで友だち追加する</a>
 </div>
 <dl class="contact">{% for k, v in e.apply.contact %}<dt>{{ k }}</dt><dd>{% if k == '電話' %}<a href="tel:{{ v | replace('-', '') }}">{{ v }}</a>{% elif k == 'メール' %}<a href="mailto:{{ v }}">{{ v }}</a>{% else %}{{ v }}{% endif %}</dd>{% endfor %}</dl>
 </div></section>
@@ -163,7 +173,7 @@
 
 <footer><p class="ft">{{ e.title }}{% if e.title_sub %}<span>{{ e.title_sub }}</span>{% endif %}</p><p>{{ fv.date }}｜{{ e.footer.split('｜')[-1] | trim if '｜' in e.footer else e.footer }}</p></footer>
 </div>
-<a class="btn float hide" href="{{ e.apply_url }}">申込はこちら</a>
-<script src="/assets/lp.js"></script>
+{% if not closed %}<a class="btn float hide" href="{{ e.apply_url }}">申込はこちら</a>
+{% endif %}<script src="/assets/lp.js"></script>
 </body>
 </html>
