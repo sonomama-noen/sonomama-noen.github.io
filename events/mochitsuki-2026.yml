@@ -1,7 +1,7 @@
 # 石臼と杵でつく 昔ながらのお餅つき（2026/12/30 菊池市旭志）
 slug: mochitsuki-2026
 qr: mochi
-status: open
+status: closed
 
 title: お餅つき
 title_sub: "　みんなでつくるお正月のお餅"
@@ -24,9 +24,10 @@ ogp:
   place: 熊本県菊池市旭志
   badge: 事前申込 1,500円（当日2,000円）・学生／子ども無料
 
-apply_url: https://sonomama-nouen.square.site/product/-12-30-/VABOLXNYNFC7HX7VW5D65WZC
-apply_label: 参加を申し込む
-apply_note: Squareの申込ページが開きます（カード・Apple Pay・Google Pay）
+apply_url: tel:09057398192
+apply_label: 当日参加のお問い合わせ（電話）
+float_label: 電話で問い合わせ
+apply_note: 事前申込は12月29日で締め切りました。当日参加は現金2,000円です（大塚 090-5739-8192）
 
 deadline: 2026-12-29T23:59:59+09:00
 start: 2026-12-30T13:00:00+09:00
